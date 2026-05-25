@@ -1,0 +1,70 @@
+{
+    // ─────────────────────────────────────────────────────────────────────────
+    // .vscode/tasks.json
+    // VS Code build & run tasks for RealChat
+    //
+    // Open Command Palette (Ctrl+Shift+P) → "Tasks: Run Task"
+    // Then pick one of the tasks below.
+    // ─────────────────────────────────────────────────────────────────────────
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. Compile All",
+            "type": "shell",
+            "command": "javac",
+            "args": ["-d", "out", "src/*.java"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": "$javac"
+        },
+        {
+            "label": "2. Run Server",
+            "type": "shell",
+            "command": "java",
+            "args": ["-cp", ".", "Server"],
+            "options": {
+                "cwd": "${workspaceFolder}/out"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "dependsOn": "1. Compile All"
+        },
+        {
+            "label": "3. Run Client",
+            "type": "shell",
+            "command": "java",
+            "args": ["-cp", ".", "ClientLauncher"],
+            "options": {
+                "cwd": "${workspaceFolder}/out"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "dependsOn": "1. Compile All"
+        },
+        {
+            "label": "4. Create Directories",
+            "type": "shell",
+            "command": "mkdir",
+            "args": ["-p", "out", "data/users", "data/chats"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "silent"
+            }
+        }
+    ]
+}
